@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#071224"/>
+  <defs>
+    <linearGradient id="a" x1="0" x2="1">
+      <stop offset="0" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(140,120)" fill="url(#a)">
+    <rect x="0" y="0" width="640" height="360" rx="24" opacity="0.14"/>
+    <g transform="translate(160,60)">
+      <rect x="0" y="0" width="120" height="12" rx="6"/>
+      <rect x="0" y="28" width="200" height="12" rx="6"/>
+      <rect x="0" y="56" width="100" height="12" rx="6"/>
+    </g>
+  </g>
+  <text x="86" y="430" fill="#9ca3af" font-size="46" font-family="sans-serif">Aerobics</text>
+</svg>

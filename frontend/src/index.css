@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html, body, #root {
+		height: 100%;
+	}
+	:root {
+		/* Theme tokens: default to current dark values */
+		--bg: #0D1024; /* site background */
+		--text: #FFFFFF; /* main text color */
+		
+		/* Aliases for compatibility with new components */
+		--bg-main: var(--bg);
+		--text-main: var(--text);
+		--border-color: var(--border);
+		--text-secondary: var(--muted);
+		--text-muted: var(--muted);
+
+		/* Glassmorphism tokens */
+		--glass-bg: rgba(255, 255, 255, 0.1);
+		--glass-border: rgba(255, 255, 255, 0.2);
+
+		--nav-bg: rgba(13,16,36,0.9); /* navbar background */
+		--border: rgba(255,255,255,0.08); /* default border color */
+		--avatar-bg: rgba(255,255,255,0.08); /* profile avatar backdrop */
+		--card-bg: #0f1724; /* event card surface (dark) */
+		--card-text: #F8FAFC; /* event card main text (light) */
+		--panel-bg: #111827; /* details panel bg (dark) */
+		--panel-text: #E6EEF8; /* details panel text (light) */
+		--overlay-bg: rgba(255,255,255,0.06);
+		--overlay-text: #ffffff;
+		--muted: #9aa4b2;
+		--brand-border: #8B5CF6;
+		--primary: #8B5CF6; /* primary accent color */
+		--secondary: #EC4899; /* secondary accent color */
+		/* Minimal font set per user request: ONLY brand + detail families */
+		--brand-font: 'Cabinet Grotesk';
+		--detail-font: 'Inter';
+		--input-bg: #0b1220; /* default input background for dark theme */
+		--input-text: #ffffff; /* default input text for dark theme */
+		--brand-panel-bg: rgba(139,92,246,0.10); /* subtle purple tint for panels (dark) */
+		
+		/* Court slot states */
+		--slot-available-bg: #10b981;
+		--slot-available-text: #ffffff;
+		--slot-available-hover: #059669;
+		--slot-booked-bg: #4b5563;
+		--slot-booked-text: #9ca3af;
+		--slot-reserved-bg: #f59e0b;
+		--slot-reserved-text: #ffffff;
+		--slot-reserved-ring: rgba(245, 158, 11, 0.5);
+	}
+
+	/* Light theme overrides - toggled via <html data-theme="light"> */
+	:root[data-theme='light'] {
+		--bg: #FFFFFF;
+		--text: #111827; /* slate-900 */
+		--nav-bg: #FFFFFF;
+		--border: rgba(0,0,0,0.08);
+		--avatar-bg: rgba(0,0,0,0.05);
+		--card-bg: #ffffff;
+		--card-text: #0f1724;
+		--panel-bg: #f8fafc;
+		--panel-text: #334155;
+		--overlay-bg: rgba(0,0,0,0.06);
+		--overlay-text: var(--text);
+		--muted: #4b5563; /* gray-600 for better readability than black but readable */
+		--brand-border: #6F28D9; /* slightly darker purple for better contrast on light bg */
+		--primary: #7C3AED; /* slightly darker purple for light mode */
+		--secondary: #DB2777; /* slightly darker pink for light mode */
+		--brand-font: 'Cabinet Grotesk';
+		--detail-font: 'Inter';
+		--input-bg: #ffffff; /* white input background for light theme */
+		--input-text: #111827; /* dark text for inputs */
+		--input-border: #cbd5e1; /* slate-300 */
+		--brand-panel-bg: rgba(111,40,217,0.08); /* lighter purple tint for light theme panels */
+		
+		/* Court slot states for light theme */
+		--slot-available-bg: #059669;
+		--slot-available-text: #ffffff;
+		--slot-available-hover: #047857;
+		--slot-booked-bg: #e5e7eb;
+		--slot-booked-text: #6b7280;
+		--slot-reserved-bg: #f59e0b;
+		--slot-reserved-text: #ffffff;
+		--slot-reserved-ring: rgba(245, 158, 11, 0.3);
+		
+		/* Glassmorphism tokens for light mode */
+		--glass-bg: rgba(255, 255, 255, 0.7);
+		--glass-border: rgba(0, 0, 0, 0.1);
+	}
+
+	body {
+		/* Use detail font for body copy; brand font reserved for navigational & heading elements */
+		font-family: var(--detail-font);
+		background-color: var(--bg);
+		color: var(--text);
+	}
+
+	/* Apply brand font to headings and navigation by default */
+	h1, h2, h3, h4, h5, h6,
+	.title, .heading, .subheading,
+	nav, .navbar, .site-nav {
+		font-family: var(--brand-font);
+	}
+}
+
+/* Make input text/placeholder/icons white for better visibility on dark bg */
+@layer components {
+	.input-white::placeholder {
+		color: rgba(255,255,255,0.8);
+	}
+	/* Navbar background driven by CSS variable */
+	.navVarBg { background-color: var(--nav-bg); }
+
+	/* Global bordered elements should use the theme border color */
+	.border { border-color: var(--border) !important; }
+
+	/* Avatar background helper */
+	.avatar-bg { background-color: var(--avatar-bg) !important; }
+
+	/* Card surface that adapts to theme, with visible border in light mode */
+	.card-surface { background-color: var(--card-bg); border: 1px solid var(--border); }
+
+	/* Event-specific card with brand accent border */
+	.event-card { border-color: var(--brand-border) !important; }
+
+	/* Force event cards to render as light panels regardless of theme */
+	.event-card--light {
+		background-color: #ffffff !important;
+		color: #0f1724 !important;
+		border: 1px solid rgba(0,0,0,0.08) !important;
+	}
+
+	/* Ensure card titles use only the brand font (Cabinet Grotesk) */
+	.card-title {
+		font-family: var(--brand-font) !important;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	/* Hero title should use the brand font only and override other rules */
+	.hero-title {
+		/* Use the centralized brand font variable so the font is defined in one place */
+		font-family: var(--brand-font) !important;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	.event-card--light .card-text { color: #0f1724 !important; }
+	.event-card--light .panel-surface { background-color: #f8fafc !important; color: #0f1724 !important; }
+	.event-card--light .muted { color: #6b7280 !important; }
+	.event-card--light .overlay-btn { background-color: rgba(255,255,255,0.9) !important; color: #0f1724 !important; }
+	.event-card--light .overlay-btn:hover { filter: brightness(0.98) !important; }
+	.event-card--light img { background-color: #ffffff; }
+
+	/* Force a contained area to render as light (white) regardless of global theme
+	   Usage: add `force-light` class to a wrapping element (e.g. section) */
+	.force-light {
+		background-color: #ffffff !important;
+		color: #0f1724 !important;
+	}
+	.force-light .text-var { color: #0f1724 !important; }
+	.force-light .muted { color: #6b7280 !important; }
+	.force-light .card-text { color: #0f1724 !important; }
+	.force-light .panel-surface { background-color: #f8fafc !important; color: #0f1724 !important; border-color: rgba(0,0,0,0.06) !important; }
+	.force-light .card-surface { background-color: #ffffff !important; border: 1px solid rgba(0,0,0,0.08) !important; color: #0f1724 !important; }
+	.force-light .event-card { background-color: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; }
+	.force-light .overlay-btn { background-color: rgba(0,0,0,0.06) !important; color: #0f1724 !important; }
+	.force-light .overlay-btn:hover { filter: brightness(0.98) !important; }
+	.force-light img { background-color: #ffffff !important; }
+	/* Ensure the left date column matches the forced light surface */
+	.event-card--light .date-col { background-color: #ffffff !important; border-right-color: rgba(0,0,0,0.08) !important; }
+
+	/* Muted text */
+	.muted { color: var(--muted); }
+
+	/* Card title/text */
+	.card-text { color: var(--card-text); }
+
+	/* Detail panel surface */
+	.panel-surface { background-color: var(--panel-bg); color: var(--panel-text); }
+
+	/* Overlay button that sits over images */
+	.overlay-btn { background-color: var(--overlay-bg); color: var(--overlay-text); }
+	.overlay-btn:hover { filter: brightness(1.05); }
+
+	/* Input surface that adapts to theme */
+	.input-surface {
+		background-color: var(--input-bg);
+		color: var(--input-text);
+		border: 1px solid var(--border);
+	}
+	/* In light mode, give inputs a specific border color if defined, else fallback to var(--border) */
+	:root[data-theme='light'] .input-surface {
+		border-color: var(--input-border);
+	}
+}
+
+/* Hide scrollbar utility class */
+@layer utilities {
+	/* Utility to force brand font where needed */
+	.font-brand { font-family: var(--brand-font) !important; }
+	/* Force text color to theme variable; useful when Tailwind text-* was used */
+	.text-var { 
+		color: var(--text) !important; 
+		/* Ensure proper contrast in dark theme */
+		text-shadow: none;
+	}
+	/* Ensure text-var is visible in dark theme */
+	:root[data-theme='dark'] .text-var {
+		color: #ffffff !important;
+	}
+	:root[data-theme='light'] .text-var {
+		color: #0f1724 !important;
+	}
+	.scrollbar-hide {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+	.scrollbar-hide::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('/src/assets/fonts/CabinetGrotesk-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Local Inter font faces (ensure files exist in assets/fonts). Fallbacks are already in --detail-font variable. */
+@font-face {
+	font-family: 'Inter';
+	src: url('/src/assets/fonts/Inter-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Inter';
+	src: url('/src/assets/fonts/Inter-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Inter';
+	src: url('/src/assets/fonts/Inter-SemiBold.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Inter';
+	src: url('/src/assets/fonts/Inter-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}

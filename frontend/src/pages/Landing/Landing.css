@@ -1,0 +1,45 @@
+/* Landing Page Specific Styles */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent layout shift during loading */
+.event-card-skeleton {
+  min-height: 400px;
+}
+
+/* Custom gradient overlays */
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(88, 28, 135, 0.85) 50%,
+    rgba(15, 23, 42, 0.95) 100%
+  );
+}
+
+/* Hover effects for cards */
+.event-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.event-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(168, 85, 247, 0.25);
+}
+
+/* Scroll indicator animation */
+@keyframes bounce-horizontal {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+.scroll-indicator {
+  animation: bounce-horizontal 2s infinite;
+}

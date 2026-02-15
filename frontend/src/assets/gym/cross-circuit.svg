@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#071224"/>
+  <defs>
+    <linearGradient id="c" x1="0" x2="1">
+      <stop offset="0" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(160,120)" fill="url(#c)">
+    <rect x="0" y="0" width="640" height="360" rx="20" opacity="0.12"/>
+    <g transform="translate(220,120)">
+      <rect x="0" y="0" width="200" height="20" rx="10"/>
+      <rect x="0" y="40" width="120" height="20" rx="10"/>
+    </g>
+  </g>
+  <text x="86" y="430" fill="#9ca3af" font-size="46" font-family="sans-serif">Cross Circuit</text>
+</svg>

@@ -1,0 +1,16 @@
+.marquee{
+  border-top:1px solid rgba(255,255,255,0.08);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  background:#0b0f14;
+  color:#b4ff00; /* neon accent like the Figma */
+  overflow:hidden;
+}
+.marquee__track{
+  white-space:nowrap; padding:10px 0;
+  animation: slide 22s linear infinite;
+  font-weight:800; letter-spacing:.6px;
+}
+@keyframes slide{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}

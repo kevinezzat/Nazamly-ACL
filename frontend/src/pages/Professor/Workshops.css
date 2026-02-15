@@ -1,0 +1,11 @@
+/* Basic styling to match RegisteredEvents page look and spacing */
+
+/* nothing heavy yet — keep this file so future visual tweaks can live here */
+
+.professor-workshops .toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Card adjustments already handled via tailwind classes in EventCard */

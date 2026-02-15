@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#0f1724"/>
+  <circle cx="200" cy="200" r="120" fill="url(#g)" opacity="0.12"/>
+  <g transform="translate(360,180)" fill="#fff">
+    <path d="M240 340c0-33-27-60-60-60s-60 27-60 60 27 60 60 60 60-27 60-60z" opacity="0.06"/>
+    <path d="M120 0c-66 0-120 54-120 120s54 120 120 120 120-54 120-120S186 0 120 0zm0 180c-33 0-60-27-60-60s27-60 60-60 60 27 60 60-27 60-60 60z"/>
+    <rect x="80" y="220" width="80" height="12" rx="6"/>
+    <rect x="60" y="240" width="120" height="12" rx="6" transform="rotate(-8 120 246)"/>
+    <rect x="48" y="260" width="144" height="12" rx="6" transform="rotate(8 120 266)"/>
+  </g>
+  <text x="86" y="430" fill="#9ca3af" font-size="46" font-family="sans-serif">Yoga</text>
+</svg>

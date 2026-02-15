@@ -1,0 +1,270 @@
+/* Theme-aware GymSchedule styles: rely on global vars from src/index.css */
+
+.gym-schedule-page {
+	background: var(--bg);
+	color: var(--text);
+	min-height: 100vh;
+}
+
+.container {
+	width: min(1200px, 92%);
+	margin: 0 auto;
+}
+
+.gs-hero {
+	background: linear-gradient(180deg, rgba(13,16,36,0.95) 0%, rgba(13,16,36,0) 70%);
+	padding: 56px 0 28px;
+}
+
+.gs-hero__inner {
+	width: min(1200px, 92%);
+	margin: 0 auto;
+}
+
+.gs-hero h1 {
+	margin: 0;
+	font-size: clamp(32px, 4.4vw, 56px);
+	font-weight: 900;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.gs-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 0 10px;
+	gap: 16px;
+}
+
+.gs-controls .left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.gs-controls input[type="month"] {
+	display: none;
+}
+
+.monthpicker {
+	position: relative;
+}
+
+.monthpicker-trigger {
+	background: var(--input-bg);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 10px 14px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.monthpicker-trigger:hover {
+	box-shadow: 0 0 0 2px rgba(79,76,238,0.08);
+}
+
+.mp-popover {
+	position: absolute;
+	top: 48px;
+	left: 0;
+	z-index: 30;
+	width: 280px;
+	background: var(--card-bg);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.mp-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--border);
+}
+
+.mp-year {
+	font-weight: 800;
+	letter-spacing: 0.5px;
+}
+
+.mp-nav {
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	border: none;
+	background: var(--brand-border);
+	color: var(--text);
+	cursor: pointer;
+}
+
+.mp-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	padding: 12px;
+}
+
+.mp-month {
+	background: var(--input-bg);
+	color: var(--muted);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 10px 0;
+	font-weight: 700;
+	cursor: pointer;
+	text-align: center;
+}
+
+.mp-month:hover {
+	box-shadow: 0 0 0 2px rgba(79,76,238,0.08);
+}
+
+.mp-month.selected {
+	background: var(--brand-border);
+	color: var(--text);
+	border-color: var(--brand-border);
+}
+
+.mp-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 12px;
+	border-top: 1px solid var(--border);
+}
+
+.mp-link {
+	background: transparent;
+	color: var(--muted);
+	border: none;
+	cursor: pointer;
+}
+
+.mp-link:hover {
+	color: var(--text);
+	text-decoration: underline;
+}
+
+.gs-controls .right {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.pill {
+	background: var(--input-bg);
+	color: var(--muted);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 6px 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.pill.active {
+	background: var(--brand-border);
+	color: var(--text);
+	border-color: var(--brand-border);
+	box-shadow: 0 0 0 2px rgba(79,76,238,0.08);
+}
+
+.gs-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+	gap: 24px;
+	padding: 18px 0 88px; /* increased bottom padding so cards have space above pagination */
+}
+
+.carousel-wrapper {
+	position: relative;
+	padding: 12px 0;
+}
+
+.carousel-row {
+	display: flex;
+	gap: 20px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	padding: 12px 0;
+	-webkit-overflow-scrolling: touch;
+	scroll-behavior: smooth;
+}
+
+.carousel-row > * {
+	scroll-snap-align: center;
+}
+
+.carousel-arrow {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	border: none;
+	background: var(--brand-border);
+	color: var(--text);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	z-index: 10;
+}
+
+.carousel-arrow.left { left: -8px; }
+.carousel-arrow.right { right: -8px; }
+
+/* reduce EventCard width visually for carousel */
+.carousel-row article { min-width: 240px; width: 240px; flex: 0 0 auto; }
+
+/* hide default scrollbar but allow scrolling */
+.carousel-row::-webkit-scrollbar { height: 8px; display: none; }
+.carousel-row { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* pagination dots */
+.pagination-dots { display: flex; justify-content: center; padding: 28px 0 56px; }
+.pagination-dots .dots { display: flex; gap: 12px; align-items: center; }
+.pagination-dots .dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 999px;
+	background: rgba(0,0,0,0.06);
+	border: 1px solid var(--border);
+	cursor: pointer;
+	transition: all .18s ease;
+}
+
+.pagination-dots .dot.active {
+	width: 36px;
+	height: 8px;
+	border-radius: 6px;
+	background: var(--brand-border);
+	border-color: var(--brand-border);
+}
+
+/* small responsive spacing utility for card pit */
+.court-item { padding-bottom: 2rem; }
+
+/* sr-only utility retained for a11y cases */
+.sr-only { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* Light theme hero override: softer overlay */
+html[data-theme='light'] .gs-hero {
+	background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%);
+}
+
+/* wrapper to add extra spacing under the card grid so pagination is separated */
+.gs-cards { padding-bottom: 88px; }
+
+/* spacing for the pagination block */
+.gym-pagination { padding-top: 28px; padding-bottom: 56px; }
+

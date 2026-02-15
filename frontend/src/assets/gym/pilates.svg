@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#071224"/>
+  <defs>
+    <linearGradient id="p" x1="0" x2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(200,120)" fill="url(#p)">
+    <rect x="0" y="0" width="640" height="360" rx="40" opacity="0.12"/>
+    <circle cx="320" cy="180" r="110"/>
+  </g>
+  <g transform="translate(360,280)" fill="#fff">
+    <rect x="0" y="0" width="240" height="24" rx="12"/>
+    <rect x="0" y="36" width="180" height="24" rx="12"/>
+    <rect x="0" y="72" width="120" height="24" rx="12"/>
+  </g>
+  <text x="86" y="430" fill="#9ca3af" font-size="46" font-family="sans-serif">Pilates</text>
+</svg>

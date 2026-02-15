@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#071224"/>
+  <defs>
+    <radialGradient id="z" cx="0.3" cy="0.3">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(180,120)" fill="url(#z)">
+    <circle cx="260" cy="180" r="140" opacity="0.14"/>
+    <g transform="translate(240,140)">
+      <path d="M0 0c20 10 40 10 60 0s40-10 60 0 40 10 60 0" stroke="#fff" stroke-width="6" fill="none"/>
+    </g>
+  </g>
+  <text x="86" y="430" fill="#9ca3af" font-size="46" font-family="sans-serif">Zumba</text>
+</svg>

@@ -1,0 +1,22 @@
+:root {
+  /* CSS variable for login background image when needed */
+  --login-bg-url: url('../../assets/loginbg.png');
+  --landing-bg-url: url('../../assets/landing.png');
+}
+
+.login-bg-base {
+  background-color: #202040;
+}
+
+.login-bg-image {
+  background-image: var(--login-bg-url);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Character image can be tuned here if needed */
+.login-character {
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}

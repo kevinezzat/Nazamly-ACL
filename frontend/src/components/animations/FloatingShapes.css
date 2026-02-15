@@ -1,0 +1,6 @@
+.floating-shape {
+  width: var(--shape-size);
+  height: var(--shape-size);
+  left: var(--shape-left);
+  top: var(--shape-top);
+}
